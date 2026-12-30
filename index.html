@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora TAF — corrida, barra, flexão, abdominal e natação</title>
+<meta name="description" content="Calculadora gratuita de TAF (Teste de Aptidão Física): pace de corrida e natação, tempo alvo, distância e progressão semanal de repetições.">
+<style>
+  :root{--bg:#0b0f14;--card:#141b24;--line:#243142;--text:#e8eef5;--muted:#9db0c3;--accent:#f5b301;--accent2:#ff7a1a;--ok:#37d67a}
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+  header{padding:2.5rem 1rem 1rem;text-align:center}
+  h1{margin:0;font-size:clamp(1.8rem,5vw,2.8rem);letter-spacing:-.02em}
+  h1 span{color:var(--accent)} .sub{color:var(--muted);max-width:42rem;margin:.6rem auto 0}
+  main{max-width:62rem;margin:0 auto;padding:1rem;display:grid;gap:1rem}
+  .grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr))}
+  section{background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:1.25rem}
+  h2{margin:.1rem 0 1rem;font-size:1.15rem} label{display:block;font-size:.85rem;color:var(--muted);margin:.7rem 0 .25rem}
+  input,select{width:100%;padding:.6rem .7rem;border-radius:.6rem;border:1px solid var(--line);background:#0e141d;color:var(--text);font-size:1rem}
+  button{margin-top:1rem;width:100%;padding:.7rem;border:0;border-radius:.6rem;background:linear-gradient(90deg,var(--accent),var(--accent2));color:#141414;font-weight:700;font-size:1rem;cursor:pointer}
+  button:hover{filter:brightness(1.08)} .result{margin-top:1rem;min-height:1.5rem}
+  .big{font-size:1.9rem;font-weight:800;color:var(--accent)} .muted{color:var(--muted);font-size:.9rem}
+  table{width:100%;border-collapse:collapse;margin-top:.6rem;font-size:.95rem}
+  th,td{padding:.45rem .5rem;border-bottom:1px solid var(--line);text-align:left} th{color:var(--muted);font-weight:600}
+  .warn{border:1px solid var(--accent);background:rgba(245,179,1,.08);border-radius:.8rem;padding:.9rem 1rem}
+  .err{color:#ff6b6b} footer{text-align:center;color:var(--muted);padding:2rem 1rem;font-size:.9rem}
+  a{color:var(--accent)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Calculadora <span>TAF</span></h1>
+  <p class="sub">Pace de corrida e natação, tempo alvo, distância e progressão semanal
+  de barra fixa, flexão e abdominal — para preparar seu Teste de Aptidão Física.</p>
+</header>
+
+<main>
+  <div class="warn" role="note">
+    <strong>⚠️ Tabelas de referência são apenas EXEMPLOS genéricos.</strong>
+    Os mínimos e a pontuação reais variam por concurso, cargo, sexo e idade.
+    <strong>Verifique sempre o edital oficial do seu concurso.</strong>
+  </div>
+
+  <div class="grid">
+    <section aria-labelledby="h-corrida">
+      <h2 id="h-corrida">🏃 Corrida — pace atual</h2>
+      <label for="run-dist">Distância percorrida (metros)</label>
+      <input id="run-dist" type="number" min="1" value="2400">
+      <label for="run-time">Tempo (mm:ss)</label>
+      <input id="run-time" type="text" value="12:00" placeholder="12:00">
+      <button id="run-btn" type="button">Calcular pace</button>
+      <div class="result" id="run-result" aria-live="polite"></div>
+    </section>
+
+    <section aria-labelledby="h-alvo">
+      <h2 id="h-alvo">🎯 Corrida — tempo alvo</h2>
+      <label for="target-dist">Distância alvo (metros)</label>
+      <input id="target-dist" type="number" min="1" value="3000">
+      <label for="target-time">Tempo alvo (mm:ss)</label>
+      <input id="target-time" type="text" value="12:00" placeholder="12:00">
+      <button id="target-btn" type="button">Calcular pace alvo e parciais</button>
+      <div class="result" id="target-result" aria-live="polite"></div>
+    </section>
+
+    <section aria-labelledby="h-dist">
+      <h2 id="h-dist">📏 Corrida — distância no tempo</h2>
+      <label for="dist-pace">Seu pace (mm:ss por km)</label>
+      <input id="dist-pace" type="text" value="4:30" placeholder="4:30">
+      <label for="dist-time">Tempo disponível (mm:ss)</label>
+      <input id="dist-time" type="text" value="12:00" placeholder="12:00">
+      <button id="dist-btn" type="button">Calcular distância</button>
+      <div class="result" id="dist-result" aria-live="polite"></div>
+    </section>
+
+    <section aria-labelledby="h-reps">
+      <h2 id="h-reps">💪 Barra / flexão / abdominal — progressão</h2>
+      <label for="rep-exercise">Exercício</label>
+      <select id="rep-exercise">
+        <option>Barra fixa</option><option>Flexão de braço</option><option>Abdominal</option>
+      </select>
+      <label for="rep-current">Repetições atuais (máximo)</label>
+      <input id="rep-current" type="number" min="0" value="2">
+      <label for="rep-target">Meta de repetições (do seu edital)</label>
+      <input id="rep-target" type="number" min="1" value="10">
+      <label for="rep-weeks">Semanas até a prova</label>
+      <input id="rep-weeks" type="number" min="1" value="8">
+      <button id="rep-btn" type="button">Montar progressão semanal</button>
+      <div class="result" id="rep-result" aria-live="polite"></div>
+    </section>
+
+    <section aria-labelledby="h-swim">
+      <h2 id="h-swim">🏊 Natação — pace</h2>
+      <label for="swim-dist">Distância (metros)</label>
+      <input id="swim-dist" type="number" min="1" value="50">
+      <label for="swim-time">Tempo (mm:ss)</label>
+      <input id="swim-time" type="text" value="0:45" placeholder="0:45">
+      <button id="swim-btn" type="button">Calcular pace /100 m</button>
+      <div class="result" id="swim-result" aria-live="polite"></div>
+    </section>
+  </div>
+
+  <section aria-labelledby="h-tabelas">
+    <h2 id="h-tabelas">📋 Tabelas de referência — EXEMPLO (verificar edital)</h2>
+    <p class="muted">Valores genéricos e ilustrativos, inventados só para mostrar o formato
+    das tabelas. <strong>Não são mínimos oficiais de nenhum concurso.</strong></p>
+    <div id="tables"></div>
+  </section>
+</main>
+
+<footer>
+  Projeto open source (MIT). Ferramenta de planejamento — não substitui orientação
+  profissional nem o edital oficial. Em caso de dor, pare e procure um profissional de saúde.
+</footer>
+
+<script type="module">
+import {
+  parseTime, formatTime, runningPace, targetPace, runningDistanceForTime,
+  swimPace, progressionPlan, setsBreakdown, EXAMPLE_REFERENCE_TABLES,
+} from "./src/taf.js";
+
+const $ = (id) => document.getElementById(id);
+const num = (id) => Number($(id).value);
+function show(id, fn) {
+  const el = $(id);
+  try { el.innerHTML = fn(); }
+  catch (e) { el.innerHTML = `<span class="err">${e.message}</span>`; }
+}
+
+$("run-btn").addEventListener("click", () => show("run-result", () => {
+  const r = runningPace({ timeSeconds: parseTime($("run-time").value), distanceMeters: num("run-dist") });
+  return `<div class="big">${r.paceFormatted} <span class="muted">/km</span></div>
+          <div class="muted">${r.speedKmh.toFixed(2)} km/h · ${r.speedMs.toFixed(2)} m/s</div>`;
+}));
+
+$("target-btn").addEventListener("click", () => show("target-result", () => {
+  const t = targetPace({ targetTimeSeconds: parseTime($("target-time").value), distanceMeters: num("target-dist") });
+  const rows = t.splits.map(s =>
+    `<tr><td>${s.atMeters} m</td><td>${s.cumulativeFormatted}</td></tr>`).join("");
+  return `<div class="big">${t.paceFormatted} <span class="muted">/km</span></div>
+          <div class="muted">${t.speedKmh.toFixed(2)} km/h — parciais a cada 1 km:</div>
+          <table><tr><th>Distância</th><th>Tempo acumulado</th></tr>${rows}</table>`;
+}));
+
+$("dist-btn").addEventListener("click", () => show("dist-result", () => {
+  const d = runningDistanceForTime({
+    paceSecPerKm: parseTime($("dist-pace").value),
+    timeSeconds: parseTime($("dist-time").value),
+  });
+  return `<div class="big">${Math.round(d)} m</div>
+          <div class="muted">em ${$("dist-time").value} mantendo ${$("dist-pace").value}/km</div>`;
+}));
+
+$("rep-btn").addEventListener("click", () => show("rep-result", () => {
+  const exercise = $("rep-exercise").value;
+  const { plan, alreadyAtTarget, weeklyIncrease } = progressionPlan({
+    currentReps: num("rep-current"), targetReps: num("rep-target"), weeks: num("rep-weeks"),
+  });
+  if (alreadyAtTarget) return `<div class="big">Meta já atingida 🎉</div>
+    <div class="muted">Mantenha ${num("rep-target")} repetições de ${exercise.toLowerCase()} e foque em técnica e consistência.</div>`;
+  const rows = plan.map(w => {
+    const sets = setsBreakdown({ totalReps: w.targetReps * 3, sets: 3 }).join(" + ");
+    return `<tr><td>Semana ${w.week}</td><td><strong>${w.targetReps}</strong> reps (máx.)</td>
+            <td class="muted">treino sugerido: 3 séries ≈ ${sets}</td></tr>`;
+  }).join("");
+  return `<div class="muted">${exercise}: +${weeklyIncrease.toFixed(1)} reps/semana em média.
+          Progressão é um guia — avance no ritmo que seu corpo tolerar, com descanso.</div>
+          <table><tr><th>Semana</th><th>Meta</th><th>Séries</th></tr>${rows}</table>`;
+}));
+
+$("swim-btn").addEventListener("click", () => show("swim-result", () => {
+  const s = swimPace({ timeSeconds: parseTime($("swim-time").value), distanceMeters: num("swim-dist") });
+  return `<div class="big">${s.paceFormatted} <span class="muted">/100 m</span></div>
+          <div class="muted">${s.speedMs.toFixed(2)} m/s</div>`;
+}));
+
+// Example tables (clearly labelled as examples — not official minimums)
+const T = EXAMPLE_REFERENCE_TABLES;
+const table = (title, head, rows) =>
+  `<h3>${title}</h3><table><tr><th>Nível (exemplo)</th><th>${head}</th></tr>${rows}</table>`;
+$("tables").innerHTML =
+  table("Corrida de 12 min — distância (exemplo)", "Distância",
+    T.running12min.map(r => `<tr><td>${r.label}</td><td>${r.distanceMeters} m</td></tr>`).join("")) +
+  table("Barra fixa — repetições (exemplo)", "Repetições",
+    T.pullUps.map(r => `<tr><td>${r.label}</td><td>${r.reps}</td></tr>`).join("")) +
+  table("Flexão em 1 min — repetições (exemplo)", "Repetições",
+    T.pushUps1min.map(r => `<tr><td>${r.label}</td><td>${r.reps}</td></tr>`).join("")) +
+  table("Abdominal em 1 min — repetições (exemplo)", "Repetições",
+    T.sitUps1min.map(r => `<tr><td>${r.label}</td><td>${r.reps}</td></tr>`).join("")) +
+  table("Natação 50 m — tempo (exemplo)", "Tempo",
+    T.swim50m.map(r => `<tr><td>${r.label}</td><td>${formatTime(r.timeSeconds)}</td></tr>`).join(""));
+</script>
+</body>
+</html>
